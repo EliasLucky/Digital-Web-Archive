@@ -1,0 +1,211 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel='stylesheet' type='text/css' href="{% static 'articles/css/detail.css' %}">
+	<script src="{% static 'articles/js/jquery-min.js' %}"></script>
+	<script type="text/javascript" src="{% static 'articles/js/articleViewFunctions.js' %}"></script>
+	<title>Выставки</title>
+</head>
+<body>
+	<div class="header" id="header">
+		<div class="inner-header">
+			<div class="name">
+				<a href="{% url 'homepage' %}">
+					SMART ARCHIVE
+				</a>
+			</div>
+		
+			<ul class="pages">
+				<a class="button" href="{% url 'homepage' %}"><li>Главная</li></a>
+				<a class="button" href="{% url 'articles:index' %}"><li>Выставки</li></a>
+				<a class="button" href="{% url 'articles:create' %}"><li>Создать</li></a>
+			</ul>
+		</div>
+	</div>
+
+	<div class="content">
+		{% for key,value in article.items %}
+			{% if "start-block" in key %}
+				<div class="start-block">
+					<div class="start-block-content">
+						{% for key2,value2 in value.items %}
+							{% if "title" in key2 %}
+								<h2 class="start-block-title">{{value2}}</h2>
+							{% endif %}
+							{% if "introduction" in key2 %}
+								<p class="start-block-introduction">{{value2}}</p>
+							{% endif %}
+							{% if "image" in key2 %}
+								<img class="start-block-background-image" src="{{value2.url}}">
+							{% endif %}
+						{% endfor %}
+					</div>
+				</div>
+			{% endif %}
+
+			{% if "text-block" in key %}
+				<div class="text-block">
+					<div class="text-block-content">
+						{% for key2,value2 in value.items %}
+							<p class="text-block-text">{{value2}}</p>
+						{% endfor %}
+					</div>
+				</div>
+			{% endif %}
+
+			{% if "text-with-image-block" in key %}
+				<div class="text-with-image-block">
+					<div class="text-with-image-block-content">
+						{% for key2,value2 in value.items %}
+							{% if "text" in key2 %}
+								<p class="text-with-image-block-text">{{value2}}</p>
+							{% endif %}
+						{% endfor %}
+						
+						<div class="image">
+							{% for key2,value2 in value.items %}
+								{% if key2 == "image" %}
+									<img class="text-with-image-block-image" src="{{value2.url}}" onclick="showImage.call(this, event, '{{value2.url}}')">
+								{% endif %}
+
+								{% if key2 == "image_description" %}
+									<p class="text-with-image-block-image-description">{{value2}}</p>
+								{% endif %}
+							{% endfor %}
+						</div>
+					</div>
+				</div>
+			{% endif %}
+
+			{% if "three-images-block" in key %}
+				<div class="three-images-block">
+					<div class="three-images-block-content">
+						<div class="short-image">
+							{% for key2,value2 in value.items %}
+								{% if key2 == "image1" %}
+									<img class="three-images-block-image" src="{{value2.url}}" onclick="showImage.call(this, event, '{{value2.url}}')">
+								{% endif %}
+
+								{% if key2 == "image1_description" %}
+									<p class="three-images-block-image-description">{{value2}}</p>
+								{% endif %}
+							{% endfor %}
+						</div>
+
+						<div class="short-image">
+							{% for key2,value2 in value.items %}
+								{% if key2 == "image2" %}
+									<img class="three-images-block-image" src="{{value2.url}}" onclick="showImage.call(this, event, '{{value2.url}}')">
+								{% endif %}
+
+								{% if key2 == "image2_description" %}
+									<p class="three-images-block-image-description">{{value2}}</p>
+								{% endif %}
+							{% endfor %}
+						</div>
+
+						<div class="short-image">
+							{% for key2,value2 in value.items %}
+								{% if key2 == "image3" %}
+									<img class="three-images-block-image" src="{{value2.url}}" onclick="showImage.call(this, event, '{{value2.url}}')">
+								{% endif %}
+
+								{% if key2 == "image3_description" %}
+									<p class="three-images-block-image-description">{{value2}}</p>
+								{% endif %}
+							{% endfor %}
+						</div>
+					</div>
+				</div>
+			{% endif %}
+
+			{% if "one-image-block" in key %}
+			<div class="one-image-block">
+				<div class="one-image-block-content">
+					<div class="large-image">
+						{% for key2,value2 in value.items %}
+							{% if key2 == "image" %}
+								<img class="one-image-block-image" src="{{value2.url}}">
+							{% endif %}
+
+							{% if key2 == "image_description" %}
+								<p class="one-image-block-image-description">{{value2}}</p>
+							{% endif %}
+						{% endfor %}
+					</div>
+				</div>
+			</div>
+			{% endif %}
+		{% endfor %}
+
+		<!--
+		<div class="show-image">
+			<div class="show-image-inner">
+				<img class="show-image-image" src="#">
+			</div>
+		</div>
+		-->
+
+		<!--
+		<div class="start-block">
+			<div class="start-block-content">
+				<img class="start-block-background-image" src="#">
+				<h2 class="start-block-title">Заголовок</h2>
+				<p class="start-block-introduction">Предисловие</p>
+			</div>
+		</div>
+
+		<div class="text-block">
+			<div class="text-block-content">
+				<p class="text-block-text">Текст</p>
+			</div>
+		</div>
+
+		<div class="text-with-image-block">
+			<div class="text-with-image-block-content">
+				<p class="text-with-image-block-text">Текст</p>
+				<div class="image">
+					<img class="text-with-image-block-image" src="#">
+					<p class="text-with-image-block-image-description">Описание</p>
+				</div>
+			</div>
+		</div>
+
+		<div class="three-images-block">
+			<div class="three-images-block-content">
+				<div class="short-image">
+					<img class="three-images-block-image" src="#">
+					<p class="three-images-block-image-description">Описание</p>
+				</div>
+			
+				<div class="short-image">
+					<img class="three-images-block-image" src="#">
+					<p class="three-images-block-image-description">Описание</p>
+				</div>
+
+				<div class="short-image">
+					<img class="three-images-block-image" src="#">
+					<p class="three-images-block-image-description">Описание</p>
+				</div>
+			</div>
+		</div>
+
+		<div class="one-image-block">
+			<div class="one-image-block-content">
+				<div class="large-image">
+					<img class="one-image-block-image">
+					<p class="one-image-block-image-description">Описание</p>
+				</div>
+			</div>
+		</div>
+	</div>-->
+	</div>
+
+	<div class="footer">
+		
+	</div>
+</body>
+</html>

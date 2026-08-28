@@ -1,0 +1,229 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel='stylesheet' type='text/css' href="{% static 'articles/css/create.css' %}">
+	<script type='text/javascript' src="{% static 'articles/js/functions.js' %}"></script>
+	<title>Создание выставки</title>
+</head>
+<body>
+	<div class="header">
+		<div class="inner-header">
+			<div class="name">
+				<a href="{% url 'homepage' %}">
+					SMART ARCHIVE
+				</a>
+			</div>
+		
+			<ul class="pages">
+				<a class="button" href="{% url 'homepage' %}"><li>Главная</li></a>
+				<a class="button" href="{% url 'articles:index' %}"><li>Выставки</li></a>
+				<a class="button" href="{% url 'articles:create' %}"><li>Создать</li></a>
+			</ul>
+		</div>
+	</div>
+
+	<div class="content">
+		<form enctype="multipart/form-data" action="{% url 'articles:publish' %}" method="POST">
+			{% csrf_token %}
+
+			<div class="settings">
+				<h2 class="settings-h2">Настройки</h2>
+				<div class="preview-settings">
+					<h2>Превью выставки</h2>
+					<div class="title">
+						<p>Заголовок</p>
+						<input class="preview-settings-title-input" name="article-preview-title" type="text" required placeholder="">
+					</div>
+					<div class="preview">
+						<p>Обложка выставки</p>
+						<div class="preview-image">
+							<img class="preview-settings-image" src="#">
+							<input class="preview-settings-image-input" id="previewSettingsImageInput" name="article-preview-image" type="file" required onchange="loadFile.call(this, event, 'preview-settings-image')">
+							<label class="preview-settings-image-label" for="previewSettingsImageInput">Загрузить изображение</label>
+						</div>
+					</div>
+				</div>
+			
+				<hr>
+
+				<div class="row-settings">
+					<p>Количество блоков:</p>
+					<input class="row-settings-input" name="article-rows" type="number" required value="1" min="1" max="20" onchange="checkRow.call(this, event, 20)">
+				</div>
+			</div>
+
+			<div class="blocks" id="blocks">
+				<div class="start-block">
+					<div class="block-upper">
+						<div class="block-type">
+							<p>Тип:</p>
+							<div class="dropdown">
+								<button type="button" class="block-type-dropdown-button" onclick="dropdown.call(this, event)">Выбрать</button>
+								<div class="block-type-dropdown" id="BlockTypeDropdown">
+									<button type="button" class="block-type-dropdown-element" onclick="chooseType.call(this, event, 1)">1</button>
+									<button type="button" class="block-type-dropdown-element" onclick="chooseType.call(this, event, 2)">2</button>
+									<button type="button" class="block-type-dropdown-element" onclick="chooseType.call(this, event, 3)">3</button>
+									<button type="button" class="block-type-dropdown-element" onclick="chooseType.call(this, event, 4)">4</button>
+									<button type="button" class="block-type-dropdown-element" onclick="chooseType.call(this, event, 5)">5</button>
+								</div>
+							</div>
+						</div>
+						<div class="block-order">
+							<p>Порядок:</p>
+							<input class="input-order" name="start-block-order" type="number" onchange="checkOrder.call(this, event)" required max="5">
+						</div>
+					</div>
+					<div class="start-block-content">
+						<img class="start-block-background-image" id="startBlockBackgroundImage" src="#">
+						<input class="start-block-background-image-input" id="startBlockBackgroundImageInput" name="start-block-image" type="file" onchange="loadFile.call(this, event, 'start-block-background-image')" required>
+						<label class="start-block-background-image-input-label" for="startBlockBackgroundImageInput">Загрузить изображение</label>
+						<input class="start-block-title" name="start-block-title" type="text" required maxlength="220" placeholder="Заголовок">
+						<textarea class="start-block-introduction" name="start-block-introduction" required maxlength="200" placeholder="Краткое предисловие"></textarea>
+					</div>
+				</div>
+
+				<div class="text-block">
+					<div class="block-upper">
+						<div class="block-type">
+							<p>Тип:</p>
+							<div class="dropdown">
+								<button type="button" class="block-type-dropdown-button" onclick="dropdown.call(this, event)">Выбрать</button>
+								<div class="block-type-dropdown" id="BlockTypeDropdown">
+									<button type="button" class="block-type-dropdown-element" onclick="chooseType.call(this, event, 1)">1</button>
+									<button type="button" class="block-type-dropdown-element" onclick="chooseType.call(this, event, 2)">2</button>
+									<button type="button" class="block-type-dropdown-element" onclick="chooseType.call(this, event, 3)">3</button>
+									<button type="button" class="block-type-dropdown-element" onclick="chooseType.call(this, event, 4)">4</button>
+									<button type="button" class="block-type-dropdown-element" onclick="chooseType.call(this, event, 5)">5</button>
+								</div>
+							</div>
+						</div>
+						<div class="block-order">
+							<p>Порядок:</p>
+							<input class="input-order" name="text-block-order" type="number" onchange="checkOrder.call(this, event)" required max="5">
+						</div>
+					</div>
+					<div class="text-block-content">
+						<textarea class="text-block-text" name="text-block-text" required maxlength="2500" placeholder="..."></textarea>
+					</div>
+				</div>
+
+				<div class="text-with-image-block">
+					<div class="block-upper">
+						<div class="block-type">
+							<p>Тип:</p>
+							<div class="dropdown">
+								<button type="button" class="block-type-dropdown-button" onclick="dropdown.call(this, event)">Выбрать</button>
+								<div class="block-type-dropdown" id="BlockTypeDropdown">
+									<button type="button" class="block-type-dropdown-element" onclick="chooseType.call(this, event, 1)">1</button>
+									<button type="button" class="block-type-dropdown-element" onclick="chooseType.call(this, event, 2)">2</button>
+									<button type="button" class="block-type-dropdown-element" onclick="chooseType.call(this, event, 3)">3</button>
+									<button type="button" class="block-type-dropdown-element" onclick="chooseType.call(this, event, 4)">4</button>
+									<button type="button" class="block-type-dropdown-element" onclick="chooseType.call(this, event, 5)">5</button>
+								</div>
+							</div>
+						</div>
+						<div class="block-order">
+							<p>Порядок:</p>
+							<input class="input-order" name="text-with-image-block-order" type="number" onchange="checkOrder.call(this, event)" required max="5">
+						</div>
+					</div>
+					<div class="text-with-image-block-content">
+						<textarea class="text-with-image-block-text" name="text-with-image-block-text" required maxlength="2000" placeholder="..."></textarea>
+						
+						<div class="image">
+							<img class="text-with-image-block-image" src="#">
+							<input class="text-with-image-image-input" id="textWithImageBlockImageInput" name="text-with-image-block-image" type="file" required accept="image/png, image/jpeg" onchange="loadFile.call(this, event, 'text-with-image-block-image')">
+							<label class="text-with-image-image-input-label" for="textWithImageBlockImageInput">Загрузить</label>
+							<input class="text-with-image-image-description" name="text-with-image-block-image-description" type="text" required placeholder="Описание">
+						</div>
+					</div>
+				</div>
+
+				<div class="three-images-block">
+					<div class="block-upper">
+						<div class="block-type">
+							<p>Тип:</p>
+							<div class="dropdown">
+								<button type="button" class="block-type-dropdown-button" onclick="dropdown.call(this, event)">Выбрать</button>
+								<div class="block-type-dropdown" id="BlockTypeDropdown">
+									<button type="button" class="block-type-dropdown-element" onclick="chooseType.call(this, event, 1)">1</button>
+									<button type="button" class="block-type-dropdown-element" onclick="chooseType.call(this, event, 2)">2</button>
+									<button type="button" class="block-type-dropdown-element" onclick="chooseType.call(this, event, 3)">3</button>
+									<button type="button" class="block-type-dropdown-element" onclick="chooseType.call(this, event, 4)">4</button>
+									<button type="button" class="block-type-dropdown-element" onclick="chooseType.call(this, event, 5)">5</button>
+								</div>
+							</div>
+						</div>
+						<div class="block-order">
+							<p>Порядок:</p>
+							<input class="input-order" name="three-images-block-order" type="number" onchange="checkOrder.call(this, event)" required max="5">
+						</div>
+					</div>
+					<div class="three-images-block-content">
+						<div class="short-image1">
+							<img class="three-images-block-image1" src="#">
+							<input class="three-images-block-image1-input" id="threeImagesBlockImageInput1" name="three-images-block-image1" type="file" required accept="image/png, image/jpeg" onchange="loadFile.call(this, event, 'three-images-block-image1')">
+							<label class="three-images-block-image-input-label" for="threeImagesBlockImageInput1">Загрузить</label>
+							<input class="three-images-block-image1-description" name="three-images-block-image1-description" type="text" required placeholder="Описание">
+						</div>
+						<div class="short-image2">
+							<img class="three-images-block-image2" src="#">
+							<input class="three-images-block-image2-input" id="threeImagesBlockImageInput2" name="three-images-block-image2" type="file" required accept="image/png, image/jpeg" onchange="loadFile.call(this, event, 'three-images-block-image2')">
+							<label class="three-images-block-image-input-label" for="threeImagesBlockImageInput2">Загрузить</label>
+							<input class="three-images-block-image2-description" name="three-images-block-image2-description" type="text" required placeholder="Описание">
+						</div>
+						<div class="short-image3">
+							<img class="three-images-block-image3" src="#">
+							<input class="three-images-block-image3-input" id="threeImagesBlockImageInput3" name="three-images-block-image3" type="file" required accept="image/png, image/jpeg" onchange="loadFile.call(this, event, 'three-images-block-image3')">
+							<label class="three-images-block-image-input-label" for="threeImagesBlockImageInput3">Загрузить</label>
+							<input class="three-images-block-image3-description" name="three-images-block-image3-description" type="text" required placeholder="Описание">
+						</div>
+					</div>
+				</div>
+
+				<div class="one-image-block">
+					<div class="block-upper">
+						<div class="block-type">
+							<p>Тип:</p>
+							<div class="dropdown">
+								<button type="button" class="block-type-dropdown-button" onclick="dropdown.call(this, event)">Выбрать</button>
+								<div class="block-type-dropdown" id="BlockTypeDropdown">
+									<button type="button" class="block-type-dropdown-element" onclick="chooseType.call(this, event, 1)">1</button>
+									<button type="button" class="block-type-dropdown-element" onclick="chooseType.call(this, event, 2)">2</button>
+									<button type="button" class="block-type-dropdown-element" onclick="chooseType.call(this, event, 3)">3</button>
+									<button type="button" class="block-type-dropdown-element" onclick="chooseType.call(this, event, 4)">4</button>
+									<button type="button" class="block-type-dropdown-element" onclick="chooseType.call(this, event, 5)">5</button>
+								</div>
+							</div>
+						</div>
+						<div class="block-order">
+							<p>Порядок:</p>
+							<input class="input-order" name="one-image-block-order" type="number" onchange="checkOrder.call(this, event)" required max="5">
+						</div>
+					</div>
+					<div class="one-image-block-content">
+						<div class="large-image">
+							<img class="one-image-block-image" src="#">
+							<input class="one-image-block-image-input" id="oneImageBlockImageInput" name="one-image-block-image" type="file" required onchange="loadFile.call(this, event, 'one-image-block-image')">
+							<label class="one-image-block-image-input-label" for="oneImageBlockImageInput">Загрузить</label>
+							<input class="one-image-block-image-description" name="one-image-block-image-description" type="text" required max_length="320" placeholder="Описание">
+						</div>
+					</div>
+				</div>
+			</div>
+		
+			<div class="bottom">
+				<button type="button" class="cancel" onclick="cancel.call(this, event)">Отмена</button>
+				<button type="submit" class="publish">Опубликовать</button>
+			</div>
+		</form>
+	</div>
+
+	<div class="footer"></div>
+		
+	</div>
+</body>
+</html>

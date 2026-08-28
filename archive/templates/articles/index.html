@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel='stylesheet' type='text/css' href="{% static 'articles/css/index.css' %}">
+	<script type="text/javascript" src="{% static 'articles/js/articlesListViewFunctions.js' %}"></script>
+	<title>Выставки</title>
+</head>
+<body>
+	<div class="header">
+		<div class="inner-header">
+			<div class="name">
+				<a href="{% url 'homepage' %}">
+					SMART ARCHIVE
+				</a>
+			</div>
+		
+			<ul class="pages">
+				<a class="button" href="{% url 'homepage' %}"><li>Главная</li></a>
+				<a class="button" href="{% url 'articles:index' %}"><li>Выставки</li></a>
+				<a class="button" href="{% url 'articles:create' %}"><li>Создать</li></a>
+			</ul>
+		</div>
+	</div>
+
+	<div class="content">
+		{% if all_articles %}
+			{% for a in all_articles %}
+				<div class="article">
+					<img class="article-image" src="{{a.article_image.url}}">
+					<a class="article-title" href="{% url 'articles:detail' a.id %}">{{a.article_title}}</a>
+				</div>
+			{% endfor %}
+		{% endif %}
+	</div>
+
+	<div class="footer">
+		
+	</div>
+</body>
+</html>

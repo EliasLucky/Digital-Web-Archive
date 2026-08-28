@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel='stylesheet' type='text/css' href="{% static 'homepage/css/index.css' %}">
+	<title>Начальная страница</title>
+</head>
+<body>
+	<div class="header">
+		<div class="inner-header">
+			<div class="name">
+				<a href="{% url 'homepage' %}">
+					SMART ARCHIVE
+				</a>
+			</div>
+		
+			<ul class="pages">
+				<a class="button" href="{% url 'homepage' %}"><li>Главная</li></a>
+				<a class="button" href="{% url 'articles:index' %}"><li>Выставки</li></a>
+				<a class="button" href="{% url 'articles:create' %}"><li>Создать</li></a>
+			</ul>
+		</div>
+	</div>
+
+	<section id="home">
+		<h2>Виртуальный архив</h2>
+		<p>Площадка виртуального архива предназначенная для хранения и создания новых интерактивных выставок с исторический информацией Республики Казахстан</p>
+		<div class="btn">
+			<a class="articles" href="{% url 'articles:index' %}">
+				Список выставок
+			</a>
+
+			<a class="start" href="{% url 'articles:create' %}">
+				Создать свою выставку
+			</a>
+		</div>
+	</section>
+
+	<div class="content">
+		<div class="info">
+			
+		</div>
+	</div>
+
+	<div class="footer">
+		
+	</div>
+</body>
+</html>

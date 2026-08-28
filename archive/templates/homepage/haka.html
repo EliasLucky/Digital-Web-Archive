@@ -1,0 +1,71 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hackaton</title>
+    <link rel="stylesheet" href="{% static 'homepage/css/haka.css' %}">
+</head>
+<body>
+    <header>
+        <div class="container-header">
+            <h1>Виртуальная выставка</h1>
+            <nav>
+                <ul>
+                    <li><a href="haka.html">Главная</a></li>
+                    <li><a href="{% url 'articles:create' %}">Создать выставку</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section>
+        <div class="contain">
+            <p>Добро пожаловать на сайт онлайн выставок, где вы можете посмотреть или создать свою выставку</p>
+        </div>
+        <h3>Выставки:</h3>
+
+        <div class="container-section">
+            <div class="block">
+                <img src="https://allib.kz/sites/default/files/img/nurmagambetov.jpg" alt="Описание изображения">
+                <div class="description">
+                    <p><a href="">Выставка про С.К. Нурмагамбетова – Легенда Военной Истории</a></p>
+                </div>
+            </div>
+
+            <div class="block">
+                <img src="https://cdn.monetnik.ru/storage/market-lot/30/79/370030/1329369_mainViewOtherLot_2x.jpg" alt="Описание изображения">
+                <div class="description">
+                    <p><a href="">Нац валюта Казахстана</a></p>
+                </div>
+            </div> 
+            
+            <div class="block">
+                <img src="https://e-history.kz/media/upload/ckimages/%D0%9E%D0%9E%D0%9D(2).jpg" alt="Описание изображения">
+                <div class="description">
+                     <a href="">Акмарал Арыстанбекова</a>
+                </div>
+            </div>
+
+            <div class="block">
+                <img src="https://example.com/image4.jpg" alt="Описание изображения">
+                <div class="description">
+                    <a href="">Акмарал Арыстанбекова</a>
+                </div>
+            </div>
+
+            <!-- Пример нового квадрата -->
+            <div class="block">
+                <img src="https://example.com/image5.jpg" alt="Описание изображения">
+                <div class="description">
+                    <a href="">Акмарал Арыстанбекова</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+</body>
+</html>
+
