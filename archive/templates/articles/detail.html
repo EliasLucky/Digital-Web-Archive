@@ -7,7 +7,7 @@
 	<link rel='stylesheet' type='text/css' href="{% static 'articles/css/detail.css' %}">
 	<script src="{% static 'articles/js/jquery-min.js' %}"></script>
 	<script type="text/javascript" src="{% static 'articles/js/articleViewFunctions.js' %}"></script>
-	<title>Выставки</title>
+	<title>Exhibition</title>
 </head>
 <body>
 	<div class="header" id="header">
@@ -19,9 +19,9 @@
 			</div>
 		
 			<ul class="pages">
-				<a class="button" href="{% url 'homepage' %}"><li>Главная</li></a>
-				<a class="button" href="{% url 'articles:index' %}"><li>Выставки</li></a>
-				<a class="button" href="{% url 'articles:create' %}"><li>Создать</li></a>
+				<a class="button" href="{% url 'homepage' %}"><li>Home</li></a>
+				<a class="button" href="{% url 'articles:index' %}"><li>Exhibitions</li></a>
+				<a class="button" href="{% url 'articles:create' %}"><li>Create</li></a>
 			</ul>
 		</div>
 	</div>

@@ -5,7 +5,7 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<link rel='stylesheet' type='text/css' href="{% static 'homepage/css/index.css' %}">
-	<title>Начальная страница</title>
+	<title>Homepage</title>
 </head>
 <body>
 	<div class="header">
@@ -17,23 +17,22 @@
 			</div>
 		
 			<ul class="pages">
-				<a class="button" href="{% url 'homepage' %}"><li>Главная</li></a>
-				<a class="button" href="{% url 'articles:index' %}"><li>Выставки</li></a>
-				<a class="button" href="{% url 'articles:create' %}"><li>Создать</li></a>
+				<a class="button" href="{% url 'homepage' %}"><li>Home</li></a>
+				<a class="button" href="{% url 'articles:index' %}"><li>Exhibitions</li></a>
+				<a class="button" href="{% url 'articles:create' %}"><li>Create</li></a>
 			</ul>
 		</div>
 	</div>
 
 	<section id="home">
-		<h2>Виртуальный архив</h2>
-		<p>Площадка виртуального архива предназначенная для хранения и создания новых интерактивных выставок с исторический информацией Республики Казахстан</p>
+		<h2>Digital Archive</h2>
 		<div class="btn">
 			<a class="articles" href="{% url 'articles:index' %}">
-				Список выставок
+				Exhibitions
 			</a>
 
 			<a class="start" href="{% url 'articles:create' %}">
-				Создать свою выставку
+				Create new exhibition
 			</a>
 		</div>
 	</section>

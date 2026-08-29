@@ -6,7 +6,7 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<link rel='stylesheet' type='text/css' href="{% static 'articles/css/index.css' %}">
 	<script type="text/javascript" src="{% static 'articles/js/articlesListViewFunctions.js' %}"></script>
-	<title>Выставки</title>
+	<title>Exhibitions</title>
 </head>
 <body>
 	<div class="header">
@@ -18,9 +18,9 @@
 			</div>
 		
 			<ul class="pages">
-				<a class="button" href="{% url 'homepage' %}"><li>Главная</li></a>
-				<a class="button" href="{% url 'articles:index' %}"><li>Выставки</li></a>
-				<a class="button" href="{% url 'articles:create' %}"><li>Создать</li></a>
+				<a class="button" href="{% url 'homepage' %}"><li>Home</li></a>
+				<a class="button" href="{% url 'articles:index' %}"><li>Exhibitions</li></a>
+				<a class="button" href="{% url 'articles:create' %}"><li>Create</li></a>
 			</ul>
 		</div>
 	</div>
