@@ -3,8 +3,8 @@
 
 # Summary
 
-This web application is built on Django for Digital Archive. Web application consists of 
-Django web application for Digital Archive (e.g. for Historical Museum data or etc.) with presentation as visualization.
+This web application is built on Django for Digital Archive. Web application consists of viewing an exhibition and creating an exhibition.
+Web application for Digital Archive (e.g. for Historical Museum data or etc.) with presentation as visualization.
 
 ### Homepage
 ![Homepage](./docs/images/homepage.png)
